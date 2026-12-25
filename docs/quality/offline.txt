@@ -1,0 +1,63 @@
+2026-12-25T00:58:57.891335+00:00 | Windows AMD64 | Python 3.12.16
+HEAD: 741c5f0ef28100cdadee6903f4ddb01466df8293
+b66aad4a07cf2205aed9f4e5dd8dba5059736d07d3018169e9cd3e77255225d5 api/openapi.json
+99e96d5556fb8b6d4e842eef4d92c8c042a8a0ab045f3d309f5f21004ccedefa checks.py
+42f3516b824c9bc4a972d28ac542f250f74cb3a495892cc5ddc4199019e9062e model/__init__.py
+14c62a6f06336f0295456b5db7bd96cb5ec9ebf6d6074903e22a210067a74161 model/demo.py
+c507e21dc2acf25bd1b9be1179326bfe5b68b55f3593e79a018d4f6d2121b657 model/rules.py
+97004eba0f0e409c3e81903e57153febda9d1d6820b5afe14c201a5a924df5e3 pyproject.toml
+d3b63ffeea049df841ec141e253d088ec66838d687877011f80339fbfbf13315 requirements-dev.txt
+7fc8ae6590c32402df4720097a3e9f010fdca966361c0bc2345db4ded73aeb69 tests/test_contract.py
+f69cc55b6e38c79fab2a76fe9c8bc423ff328ca579c0c93a66530dbe1b3b37d9 tests/test_rules.py
+$ python -m ruff format --check model tests checks.py
+6 files already formatted
+$ python -m ruff check model tests checks.py
+All checks passed!
+$ python -m mypy model checks.py
+Success: no issues found in 4 source files
+$ python -m coverage run -m unittest discover -s tests -v
+test_invalid_payloads (test_contract.Contract.test_invalid_payloads) ... ok
+test_openapi (test_contract.Contract.test_openapi) ... ok
+test_shapes (test_contract.Contract.test_shapes) ... ok
+test_deal (test_rules.Rules.test_deal) ... ok
+test_demo (test_rules.Rules.test_demo) ... ok
+test_full_and_weapon (test_rules.Rules.test_full_and_weapon) ... ok
+test_invalid_moves_are_atomic (test_rules.Rules.test_invalid_moves_are_atomic) ... ok
+test_rank (test_rules.Rules.test_rank) ... ok
+test_replay (test_rules.Rules.test_replay) ... ok
+test_room (test_rules.Rules.test_room) ... ok
+test_shared_territory (test_rules.Rules.test_shared_territory) ... ok
+test_start (test_rules.Rules.test_start) ... ok
+test_twins (test_rules.Rules.test_twins) ... ok
+test_waiting_and_finish (test_rules.Rules.test_waiting_and_finish) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 2.761s
+
+OK
+$ python -m coverage report
+Name                Stmts   Miss Branch BrPart   Cover   Missing
+----------------------------------------------------------------
+model\__init__.py       0      0      0      0 100.00%
+model\demo.py          34      2      6      2  90.00%   38, 49
+model\rules.py        156      1     44      1  99.00%   157
+----------------------------------------------------------------
+TOTAL                 190      3     50      3  97.50%
+$ python -m coverage xml -o results/coverage.xml
+Wrote XML report to results/coverage.xml
+$ python -m coverage json -o results/coverage.json
+Wrote JSON report to results/coverage.json
+model: 187/190 = 98.42% строк, порог 70%
+rules: 155/156 = 99.36% строк, порог 80%
+$ python -m model.demo
+САМЫЙ КРУТОЙ ОРК   /   Локальная модель контракта
+1. Создать комнату и начать партию
+Код ABC234, участники: Анна, Борис
+Старт гостем: Forbidden. Состав сохранён.
+Старт хозяином. Руки: [6, 5]. В колоде 113.
+2. Сделать ход, повторить команду и получить итог
+Анна: карта 81, территория 1.
+Повтор принятой команды вернул тот же ответ. Версия осталась 1.
+Ходов: 46. Закрыты 5 территорий. Очки: [3, 2].
+Победители: Анна
+Результат сохранён в памяти до выхода. Сеть и база данных не используются.
